@@ -1,0 +1,776 @@
+/* src/component/footer/footer.css */
+/* Strict Rules: Solid colors only, NO GRADIENTS anywhere, full width, robust animations */
+
+:root {
+  --ft-navy-dark: #001438;
+  --ft-navy: #001A47;
+  --ft-navy-card: #002664;
+  --ft-navy-hover: #073582;
+  --ft-red: #BA0C2F;
+  --ft-red-hover: #D91039;
+  --ft-border: #1E3A6E;
+  --ft-border-subtle: #122850;
+  --ft-text-bright: #FFFFFF;
+  --ft-text-muted: #94A3B8;
+  --ft-text-dim: #64748B;
+  --ft-blue-pill: #0B3C8A;
+}
+
+/* FOOTER WRAPPER */
+.usf-mega-footer {
+  width: 100%;
+  max-width: 100%;
+  background-color: var(--ft-navy-dark);
+  color: var(--ft-text-bright);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  position: relative;
+  overflow: hidden;
+  border-top: 3px solid var(--ft-red);
+}
+
+/* =========================================================
+   1. SECTION: WHERE TO START (01 - 04 ACTION CARDS)
+   ========================================================= */
+.ft-start-section {
+  padding-top: 3.5rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--ft-border-subtle);
+}
+
+.ft-section-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: var(--ft-text-muted);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.ft-pulse-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--ft-red);
+  border-radius: 50%;
+  display: inline-block;
+  animation: ftPulse 2s infinite ease-in-out;
+}
+
+@keyframes ftPulse {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  50% { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.8; }
+}
+
+.ft-start-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 576px) {
+  .ft-start-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  .ft-start-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.ft-start-card {
+  background-color: var(--ft-navy);
+  border: 1px solid var(--ft-border);
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ft-start-card:hover {
+  background-color: var(--ft-navy-card);
+  border-color: var(--ft-red);
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+.ft-start-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.ft-start-num {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--ft-red);
+  letter-spacing: 0.08em;
+  font-family: monospace;
+}
+
+.ft-start-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  background-color: var(--ft-blue-pill);
+  color: #FFFFFF;
+  padding: 2px 6px;
+  border-radius: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ft-start-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 0.6rem;
+  letter-spacing: -0.01em;
+}
+
+.ft-start-desc {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ft-text-muted);
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+.ft-start-cta {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  letter-spacing: 0.03em;
+  transition: color 0.2s ease;
+}
+
+.ft-start-arrow {
+  color: var(--ft-red);
+  font-size: 1rem;
+  transition: transform 0.25s ease;
+}
+
+.ft-start-card:hover .ft-start-cta {
+  color: var(--ft-red);
+}
+
+.ft-start-card:hover .ft-start-arrow {
+  transform: translateX(6px);
+}
+
+/* =========================================================
+   2. SECTION: MEGA MULTI-COLUMN MENU
+   ========================================================= */
+.ft-menu-section {
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+  border-bottom: 1px solid var(--ft-border-subtle);
+}
+
+.ft-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem 1.25rem;
+}
+
+@media (min-width: 576px) {
+  .ft-menu-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  .ft-menu-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1400px) {
+  .ft-menu-grid {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+.ft-menu-col-header {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--ft-red);
+  display: inline-block;
+}
+
+.ft-menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.ft-menu-link {
+  color: var(--ft-text-muted);
+  font-size: 0.8rem;
+  text-decoration: none;
+  line-height: 1.35;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ft-menu-link:hover {
+  color: #FFFFFF;
+  transform: translateX(4px);
+}
+
+/* =========================================================
+   3. SECTION: BIG LOGO & ECOSYSTEM BLOCK
+   ========================================================= */
+.ft-brand-section {
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+  background-color: var(--ft-navy);
+  border-bottom: 1px solid var(--ft-border-subtle);
+}
+
+.ft-brand-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .ft-brand-grid {
+    grid-template-columns: 1.3fr 1fr 0.8fr;
+  }
+}
+
+/* Big Logo Presentation */
+.ft-logo-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.ft-logo-header {
+  display: flex;
+  align-items: center;
+}
+
+/* White High-Contrast Logo Badge */
+.ft-logo-badge {
+  background-color: #FFFFFF;
+  padding: 12px 26px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ft-logo-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+}
+
+.ft-logo-img {
+  height: 74px;
+  width: auto;
+  max-width: 320px;
+  object-fit: contain;
+  display: block;
+}
+
+.ft-brand-tagline {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.ft-brand-mission {
+  font-size: 0.85rem;
+  color: var(--ft-text-muted);
+  line-height: 1.5;
+  margin: 0;
+  max-width: 480px;
+}
+
+.ft-ecosystem-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.ft-eco-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  background-color: var(--ft-navy-dark);
+  color: #FFFFFF;
+  border: 1px solid var(--ft-border);
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+
+/* Contact Details */
+.ft-contact-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  font-size: 0.85rem;
+  color: var(--ft-text-muted);
+}
+
+.ft-contact-title {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.ft-contact-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.ft-contact-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ft-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ft-contact-val {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.ft-contact-val:hover {
+  color: var(--ft-red);
+}
+
+/* Social & Coverage */
+.ft-social-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ft-social-title {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #FFFFFF;
+  text-transform: uppercase;
+}
+
+.ft-social-links {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ft-social-btn {
+  width: 38px;
+  height: 38px;
+  background-color: var(--ft-navy-dark);
+  border: 1px solid var(--ft-border);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: all 0.25s ease;
+}
+
+.ft-social-btn:hover {
+  background-color: var(--ft-red);
+  border-color: var(--ft-red);
+  color: #FFFFFF;
+  transform: translateY(-3px);
+}
+
+.ft-coverage-badge {
+  background-color: var(--ft-navy-dark);
+  border: 1px solid var(--ft-border);
+  padding: 0.6rem 0.85rem;
+  font-size: 0.75rem;
+  color: var(--ft-text-muted);
+}
+
+.ft-coverage-label {
+  font-weight: 800;
+  color: #FFFFFF;
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+/* =========================================================
+   4. SECTION: WHERE WE OPERATE (US & CANADA INTERACTIVE)
+   ========================================================= */
+.ft-operate-section {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--ft-border-subtle);
+}
+
+.ft-operate-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.ft-operate-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.ft-operate-tag {
+  background-color: var(--ft-blue-pill);
+  color: #FFFFFF;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+
+.ft-operate-sub {
+  font-size: 0.82rem;
+  color: var(--ft-text-muted);
+  line-height: 1.6;
+  margin-bottom: 1.75rem;
+  max-width: 900px;
+}
+
+.ft-operate-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .ft-operate-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.ft-operate-card {
+  background-color: var(--ft-navy);
+  border: 1px solid var(--ft-border);
+  padding: 1.5rem;
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.ft-operate-card:hover {
+  border-color: var(--ft-red);
+  transform: translateY(-2px);
+}
+
+.ft-operate-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ft-operate-country {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ft-operate-card-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  border: 1px solid var(--ft-border);
+  padding: 2px 8px;
+  color: var(--ft-text-muted);
+  background-color: var(--ft-navy-dark);
+}
+
+.ft-operate-highlight {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.ft-operate-text {
+  font-size: 0.78rem;
+  color: var(--ft-text-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.ft-operate-meta {
+  font-size: 0.72rem;
+  color: var(--ft-text-dim);
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--ft-border-subtle);
+  line-height: 1.4;
+}
+
+.ft-operate-meta strong {
+  color: #94A3B8;
+}
+
+/* =========================================================
+   5. SECTION: GROUP PORTAL BADGES
+   ========================================================= */
+.ft-group-section {
+  padding-top: 2.25rem;
+  padding-bottom: 2.25rem;
+  background-color: var(--ft-navy);
+  border-bottom: 1px solid var(--ft-border-subtle);
+}
+
+.ft-group-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--ft-text-muted);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.ft-group-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.ft-group-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--ft-navy-dark);
+  border: 1px solid var(--ft-border);
+  padding: 0.6rem 1rem;
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: all 0.2s ease;
+}
+
+.ft-group-pill:hover {
+  background-color: var(--ft-navy-hover);
+  border-color: var(--ft-red);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.ft-group-logo-sq {
+  width: 14px;
+  height: 14px;
+  background-color: var(--ft-red);
+  display: inline-block;
+}
+
+/* =========================================================
+   6. SECTION: STANDARDS PILLS & QUICK UTILITY LINKS
+   ========================================================= */
+.ft-utility-section {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--ft-border-subtle);
+}
+
+.ft-quick-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ft-quick-link {
+  color: var(--ft-text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ft-quick-link:hover {
+  color: #FFFFFF;
+}
+
+.ft-standards-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+}
+
+.ft-standards-label {
+  font-weight: 800;
+  color: var(--ft-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-right: 0.5rem;
+}
+
+.ft-standard-tag {
+  background-color: var(--ft-navy);
+  border: 1px solid var(--ft-border-subtle);
+  color: var(--ft-text-muted);
+  padding: 2px 7px;
+  border-radius: 2px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   7. SECTION: BOTTOM LEGAL BAR & FLOATING ACTIONS
+   ========================================================= */
+.ft-bottom-bar {
+  padding-top: 1.75rem;
+  padding-bottom: 2rem;
+  font-size: 0.75rem;
+  color: var(--ft-text-dim);
+}
+
+.ft-bottom-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.ft-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.ft-legal-link {
+  color: var(--ft-text-dim);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.ft-legal-link:hover {
+  color: var(--ft-text-bright);
+}
+
+.ft-copyright-text {
+  margin: 0;
+  color: var(--ft-text-dim);
+  line-height: 1.5;
+}
+
+/* FLOATING SIDE ACTION BAR (Sticky on Right Edge) */
+.ft-floating-strip {
+  position: fixed;
+  right: 0;
+  bottom: 20%;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: -4px 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.ft-float-btn {
+  width: 44px;
+  height: 44px;
+  background-color: var(--ft-navy);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: 1px solid var(--ft-border);
+  border-right: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.ft-float-btn:hover {
+  background-color: var(--ft-red);
+  color: #FFFFFF;
+  width: 48px;
+}
+
+.ft-float-btn.red-bg {
+  background-color: var(--ft-red);
+}
+
+.ft-float-btn.red-bg:hover {
+  background-color: var(--ft-red-hover);
+}
+
+.ft-float-tooltip {
+  position: absolute;
+  right: 52px;
+  background-color: var(--ft-navy-dark);
+  color: #FFFFFF;
+  border: 1px solid var(--ft-border);
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  transform: translateX(6px);
+}
+
+.ft-float-btn:hover .ft-float-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
