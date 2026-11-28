@@ -1,0 +1,102 @@
+/* src/sections/VideoHero/videoHero.css */
+/* Raw clear video — NO color filter/overlay, minimal clean text */
+
+.usf-video-hero {
+  position: relative;
+  width: 100%;
+  min-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background-color: #001438;
+  overflow: hidden;
+  border-bottom: 3px solid #BA0C2F;
+}
+
+.usf-vh-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Hide any browser-injected media controls or progress bars */
+.usf-vh-video::-webkit-media-controls,
+.usf-vh-video::-webkit-media-controls-enclosure,
+.usf-vh-video::-webkit-media-controls-panel {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
+.usf-vh-content {
+  position: relative;
+  z-index: 2;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.usf-vh-inner {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.usf-vh-title {
+  margin: 0;
+  font-size: clamp(2.2rem, 4.8vw, 4rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.85);
+}
+
+.usf-vh-subtitle {
+  margin: 0;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.45;
+  color: #FFFFFF;
+  font-weight: 600;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+
+.usf-vh-actions {
+  display: flex;
+  margin-top: 0.4rem;
+}
+
+.usf-vh-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: #BA0C2F;
+  color: #FFFFFF;
+  border: 2px solid #BA0C2F;
+  padding: 0.8rem 1.55rem;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 3px;
+  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.usf-vh-btn-primary:hover {
+  background-color: #D91039;
+  border-color: #D91039;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.usf-vh-arrow {
+  transition: transform 0.2s ease;
+}
+
+.usf-vh-btn-primary:hover .usf-vh-arrow {
+  transform: translateX(4px);
+}

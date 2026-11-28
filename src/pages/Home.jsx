@@ -1,4 +1,5 @@
 import "../styles/home.css";
+import VideoHero from "../sections/VideoHero/VideoHero";
 import Hero from "../sections/Hero/Hero";
 import Offerings from "../sections/Offerings/Offerings";
 import Network from "../sections/Network/Network";
@@ -15,6 +16,7 @@ import Categories from "../sections/Categories/Categories";
 export default function Home() {
   return (
     <main className="hx">
+      <VideoHero />
       <Hero />
       <Categories />
       <Offerings />
